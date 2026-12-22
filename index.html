@@ -48,8 +48,14 @@
 .startup-splash.is-dark-opening{background:radial-gradient(ellipse at 50% 65%,#090d0e 0%,#030405 48%,#000 100%);cursor:default}
 .startup-splash.is-dark-opening>*{visibility:hidden;pointer-events:none;animation-play-state:paused!important}
 .startup-splash.is-dark-opening *,.startup-splash.is-dark-opening *::before,.startup-splash.is-dark-opening *::after{animation-play-state:paused!important}
+
+/* Four seconds of darkness, then a four-second cinematic dissolve. */
+.startup-splash.is-slow-reveal{cursor:default}
+.startup-splash.is-slow-reveal::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 65%,#090d0e 0%,#030405 48%,#000 100%);z-index:20;pointer-events:none;animation:slowOpeningDissolve 4s ease-in-out both}
+.startup-splash.is-slow-reveal .splash-skip,.startup-splash.is-slow-reveal .splash-message{visibility:hidden;pointer-events:none}
+@keyframes slowOpeningDissolve{0%{opacity:1}100%{opacity:0}}
 </style></head><body>
-<div class="startup-splash is-dark-opening" id="startupSplash" role="region" aria-label="Dark cinematic opening. The entrance will become available after 13 seconds.">
+<div class="startup-splash is-dark-opening" id="startupSplash" role="region" aria-label="Dark cinematic opening. The entrance will become available after the eight-second reveal.">
   <div class="splash-backdrop" aria-hidden="true"></div><div class="splash-art" aria-hidden="true"></div><div class="splash-shade" aria-hidden="true"></div><div class="splash-orbit" aria-hidden="true"></div><div class="splash-beam" aria-hidden="true"></div><div class="splash-edge" aria-hidden="true"></div>
   <div class="splash-content"><div class="splash-brand" aria-hidden="true">MARVEL</div><div class="splash-kicker" aria-hidden="true">Road to</div><div class="splash-title" aria-hidden="true"><span>DOOMSDAY</span></div><div class="splash-load" aria-hidden="true"></div><p class="splash-message" id="splashStatus" role="status">Tap or click anywhere to enter</p></div><button id="skipIntro" class="splash-skip" disabled>Enter tracker</button>
 </div>
@@ -65,7 +71,7 @@ function protectIntroKeyboard(){
 document.addEventListener('DOMContentLoaded',protectIntroKeyboard,{once:true});
 function revealStartupSplash(){
  if(introDismissed||introRevealed)return;
- introRevealed=true;startupSplash.classList.remove('is-dark-opening');startupSplash.setAttribute('aria-label','Cinematic intro. Click or tap anywhere to enter.');
+ introRevealed=true;startupSplash.classList.remove('is-dark-opening','is-slow-reveal');startupSplash.setAttribute('aria-label','Cinematic intro. Click or tap anywhere to enter.');
  startupEnter.disabled=false;
 }
 function finishStartupSplash(){
@@ -77,7 +83,13 @@ function finishStartupSplash(){
 }
 startupSplash.addEventListener('click',finishStartupSplash);
 startupEnter.addEventListener('keydown',e=>{if(e.key==='Escape'&&introRevealed){e.preventDefault();finishStartupSplash()}});
-setTimeout(revealStartupSplash,13000);
+function beginStartupReveal(){
+ if(introDismissed||introRevealed)return;
+ startupSplash.classList.add('is-slow-reveal');
+ startupSplash.classList.remove('is-dark-opening');
+ setTimeout(revealStartupSplash,4000);
+}
+setTimeout(beginStartupReveal,4000);
 </script>
 <nav class="nav"><div class="brand"><span class="marvel">MARVEL</span><span>WATCH LOG</span></div><div class="nav-right"><a href="#watchlist">My Collection</a><button class="secondary" id="profilesButton">Profile</button></div></nav>
 <header class="hero"><div class="hero-image" id="heroArt"></div><div class="hero-inner"><div class="eyebrow">The Multiverse Saga</div><h1>Road to<br><span>Doomsday</span></h1><p>Catch up with the heroes, villains and realities that lead to Avengers: Doomsday.</p><a href="#watchlist" class="primary">Continue watching ↓</a><span class="tag" id="journeyTag">Choose your journey</span></div></header>
