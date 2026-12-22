@@ -14,10 +14,10 @@
 @media(max-width:520px){.mode-grid{grid-template-columns:1fr}.mode-choice{display:grid;grid-template-columns:95px 1fr;align-items:center}.mode-choice .mode-img{height:105px}.nav-right>a{display:none}.profile-panel h2{font-size:34px}}
 .danger-button{background:#39191e;border:1px solid #87343e;color:#ffc8cc;font-weight:750;border-radius:5px;padding:10px 14px;cursor:pointer}.danger-button:hover{background:#72252e;color:white}.danger-button:disabled{opacity:.6;cursor:wait}.danger-zone{border-top:1px solid #39313a;padding-top:12px;margin-top:12px}.danger-zone p{font-size:12px;margin:6px 0 10px}
 /* Cinematic intro, independent of external image and font requests. */
-.startup-splash{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;isolation:isolate;min-height:100dvh;background:#07090b;color:#fff;transition:opacity .45s ease,visibility .45s ease;animation:splashFailSafe 0s 26s forwards}
+.startup-splash{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;isolation:isolate;min-height:100dvh;background:#07090b;color:#fff;transition:opacity .45s ease,visibility .45s ease;cursor:pointer}
 .startup-splash.is-exiting{opacity:0;visibility:hidden;pointer-events:none;animation:none}
 .splash-backdrop{position:absolute;inset:0;overflow:hidden;z-index:-3;background:radial-gradient(ellipse at 51% 48%,#173f31 0%,#101f1c 23%,#090b0d 57%,#050608 100%)}
-.splash-art{position:absolute;inset:-12%;z-index:-2;background-image:var(--splash-art,none);background-position:50% 42%;background-size:cover;filter:saturate(.72) contrast(1.12);opacity:.24;transform:scale(1.1);animation:splashBreath 24s ease-in-out both}
+.splash-art{position:absolute;inset:-12%;z-index:-2;background-image:var(--splash-art,none);background-position:50% 42%;background-size:cover;filter:saturate(.72) contrast(1.12);opacity:.24;transform:scale(1.1);animation:splashBreath 24s ease-in-out infinite}
 .splash-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050608d9,transparent 33%,#05060833 67%,#050608d9),linear-gradient(0deg,#050608e8,transparent 32%,transparent 70%,#050608d9)}
 .splash-orbit{position:absolute;width:min(78vw,640px);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;z-index:-1;border:1px solid #3fa8794d;border-radius:50%;box-shadow:0 0 80px #47c38b10,inset 0 0 65px #47c38b13;transform:rotate(-15deg)}
 .splash-orbit::before,.splash-orbit::after{content:"";position:absolute;border-radius:50%;inset:3%;border:1px dashed #53c99760;animation:splashSpin 16s linear infinite}
@@ -26,38 +26,37 @@
 .splash-content{text-align:center;width:min(92vw,850px);padding:22px;position:relative;z-index:3;animation:splashEnter .65s cubic-bezier(.16,1,.3,1) both}
 .splash-content .splash-brand{display:inline-block;background:#ed1d24;color:#fff;font:1000 clamp(20px,3vw,28px)/1 Impact,'Arial Narrow',sans-serif;letter-spacing:-.8px;padding:5px 8px 6px;box-shadow:0 0 25px #ed1d2440;margin-bottom:clamp(16px,3vh,32px);transform:skew(-3deg)}
 .splash-kicker{font-size:clamp(11px,1.7vw,15px);font-weight:750;letter-spacing:.38em;text-transform:uppercase;color:#d4d9d7;margin-bottom:8px}
-.splash-title{font:900 clamp(45px,10vw,126px)/.91 Impact,'Arial Narrow',sans-serif;letter-spacing:.01em;text-transform:uppercase;margin:0;color:#f6f4ed;text-shadow:0 0 36px #c5ffe43a,2px 4px 0 #0009;animation:splashTitle .9s cubic-bezier(.18,.7,.25,1) both}
+.splash-title{font:900 clamp(45px,10vw,126px)/.91 Impact,'Arial Narrow',sans-serif;letter-spacing:.01em;text-transform:uppercase;margin:0;color:#f6f4ed;text-shadow:0 0 36px #c5ffe43a,2px 4px 0 #0009;animation:splashTitle 24s cubic-bezier(.18,.7,.25,1) infinite}
 .splash-title span{display:block;color:#f14349;text-shadow:0 0 32px #ff33334d,2px 4px 0 #0009}
 .splash-load{width:min(240px,66vw);height:3px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:clamp(24px,5vh,48px) auto 12px}
-.splash-load::after{content:"";display:block;height:100%;width:100%;transform-origin:left center;border-radius:20px;background:linear-gradient(90deg,#ed1d24,#ffb0a9,#78f7b3);box-shadow:0 0 12px #ed1d24;animation:splashProgress 24s linear both}
+.splash-load::after{content:"";display:block;height:100%;width:100%;transform-origin:left center;border-radius:20px;background:linear-gradient(90deg,#ed1d24,#ffb0a9,#78f7b3);box-shadow:0 0 12px #ed1d24;animation:splashProgress 24s linear infinite}
 .splash-message{font-size:clamp(11px,1.5vw,13px);letter-spacing:.15em;text-transform:uppercase;color:#e1dfdf;margin:0}
 .splash-edge{position:absolute;top:18px;left:18px;right:18px;bottom:18px;border:1px solid #ffffff0d;z-index:-1;pointer-events:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 @keyframes splashSpin{to{transform:rotate(360deg)}}
-@keyframes splashBreath{0%{opacity:.06;transform:scale(1.22)}20%{opacity:.28;transform:scale(1.08)}60%{opacity:.18;transform:scale(1.15)}100%{opacity:.3;transform:scale(1.04)}}
+@keyframes splashBreath{0%,100%{opacity:.12;transform:scale(1.18)}30%{opacity:.28;transform:scale(1.08)}65%{opacity:.20;transform:scale(1.15)}}
 @keyframes splashEnter{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes splashTitle{from{filter:blur(9px);opacity:.2;letter-spacing:.06em}to{filter:blur(0);opacity:1;letter-spacing:.01em}}
+@keyframes splashTitle{0%,100%{filter:blur(7px);opacity:.38;letter-spacing:.05em}7%,91%{filter:blur(0);opacity:1;letter-spacing:.01em}}
 @keyframes splashSweep{from{transform:translateX(-60%)}to{transform:translateX(64%)}}
 @keyframes splashProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes splashFailSafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+
 @media(max-width:600px){.splash-content{width:100%;padding:18px 12px}.splash-title{font-size:clamp(43px,13vw,77px)}.splash-kicker{letter-spacing:.24em}.splash-orbit{width:96vw}.splash-art{background-position:55% 42%;opacity:.2}.splash-edge{inset:10px}.splash-message{letter-spacing:.1em}}
 @media(max-height:450px) and (orientation:landscape){.splash-title{font-size:clamp(40px,11vh,65px)}.splash-content .splash-brand{margin-bottom:7px}.splash-load{margin:16px auto 8px}}
 @media(prefers-reduced-motion:reduce){.startup-splash{transition:none}.splash-art,.splash-orbit::before,.splash-orbit::after,.splash-beam,.splash-content,.splash-title,.splash-load::after{animation:none}.splash-load::after{width:100%;opacity:.65}}
 .splash-skip{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:5;padding:10px 17px;border:1px solid #ffffff60;border-radius:5px;background:#0a0c10bd;color:white;font-weight:700;font-size:13px;cursor:pointer;backdrop-filter:blur(7px)}.splash-skip:hover{border-color:#fff;background:#25272c}.splash-skip:focus-visible{outline:2px solid white;outline-offset:3px}@media(max-width:600px){.splash-skip{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));min-height:44px}}
 </style></head><body>
-<div class="startup-splash" id="startupSplash" role="region" aria-label="Loading watch tracker">
+<div class="startup-splash" id="startupSplash" role="region" aria-label="Cinematic intro. Click or tap anywhere to enter.">
   <div class="splash-backdrop" aria-hidden="true"></div><div class="splash-art" aria-hidden="true"></div><div class="splash-shade" aria-hidden="true"></div><div class="splash-orbit" aria-hidden="true"></div><div class="splash-beam" aria-hidden="true"></div><div class="splash-edge" aria-hidden="true"></div>
-  <div class="splash-content"><div class="splash-brand" aria-hidden="true">MARVEL</div><div class="splash-kicker" aria-hidden="true">Road to</div><div class="splash-title" aria-hidden="true"><span>DOOMSDAY</span></div><div class="splash-load" aria-hidden="true"></div><p class="splash-message" id="splashStatus" role="status">Assembling your watchlist</p></div><button id="skipIntro" class="splash-skip">Skip intro</button>
+  <div class="splash-content"><div class="splash-brand" aria-hidden="true">MARVEL</div><div class="splash-kicker" aria-hidden="true">Road to</div><div class="splash-title" aria-hidden="true"><span>DOOMSDAY</span></div><div class="splash-load" aria-hidden="true"></div><p class="splash-message" id="splashStatus" role="status">Tap or click anywhere to enter</p></div><button id="skipIntro" class="splash-skip">Enter tracker</button>
 </div>
 <script>
-const splashStart=performance.now(),splashDuration=24000;let splashExitTimer=null;
-function finishStartupSplash(skip=false){
+function finishStartupSplash(){
  const splash=document.getElementById('startupSplash');if(!splash||splash.classList.contains('is-exiting'))return;
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- clearTimeout(splashExitTimer);
- const delay=skip||reduce?0:Math.max(0,splashDuration-(performance.now()-splashStart));
- splashExitTimer=setTimeout(()=>{if(splash.classList.contains('is-exiting'))return;splash.classList.add('is-exiting');setTimeout(()=>splash.remove(),reduce?0:480)},delay);
+ splash.classList.add('is-exiting');setTimeout(()=>splash.remove(),reduce?0:480);
 }
-document.getElementById('skipIntro').onclick=()=>finishStartupSplash(true);
+const startupSplash=document.getElementById('startupSplash');
+startupSplash.addEventListener('click',finishStartupSplash);
+document.getElementById('skipIntro').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();finishStartupSplash()}});
 </script>
 <nav class="nav"><div class="brand"><span class="marvel">MARVEL</span><span>WATCH LOG</span></div><div class="nav-right"><a href="#watchlist">My Collection</a><button class="secondary" id="profilesButton">Profile</button></div></nav>
 <header class="hero"><div class="hero-image" id="heroArt"></div><div class="hero-inner"><div class="eyebrow">The Multiverse Saga</div><h1>Road to<br><span>Doomsday</span></h1><p>Catch up with the heroes, villains and realities that lead to Avengers: Doomsday.</p><a href="#watchlist" class="primary">Continue watching ↓</a><span class="tag" id="journeyTag">Choose your journey</span></div></header>
@@ -150,9 +149,9 @@ $('modal').addEventListener('close',()=>activeTitle=null);$('modal').addEventLis
 $('heroArt').style.backgroundImage='url("'+(art[48]||sources[48])+'")';$('heroSource').href=sources[48];
 $('fullModeImg').style.backgroundImage='url("'+sources[extraArt['Iron Man']]+'")';$('afterModeImg').style.backgroundImage='url("'+sources[extraArt['Avengers: Endgame']]+'")';
 $('deleteAccount').onclick=deleteProfile;$('profilesButton').onclick=openProfile;$('changePath').onclick=openProfile;$('closeProfile').onclick=closeProfile;$('fullMode').onclick=()=>choose('full');$('afterMode').onclick=()=>choose('after');$('createAccount').onclick=createProfile;$('restoreAccount').onclick=restoreProfile;$('copyKey').onclick=copyRecovery;$('useFull').onclick=()=>changeScope('full');$('useAfter').onclick=()=>changeScope('after');$('newName').onkeydown=e=>{if(e.key==='Enter')createProfile()};$('returnName').onkeydown=e=>{if(e.key==='Enter')restoreProfile()};
-document.getElementById('startupSplash').style.setProperty('--splash-art','url(+art[48]+)');
+document.getElementById('startupSplash')?.style.setProperty('--splash-art','url(' + art[48] + ')');
 let startupReady=Promise.resolve();
-profileDisplay();render();if(profileKey){closeProfile();if(CLOUD){$('splashStatus').textContent='Restoring your watch progress';startupReady=(async()=>{try{const k=profileKey,row=await rpc('watch_load',{p_handle:k});if(k!==profileKey||deleting)return;if(row?.deleted){clearProfileLocal(k,'This account was deleted. Create a new profile to continue.');return}if(row){if(syncPending){if(cloudRevision===row.revision){syncNow()}else{cloudConflict=true;syncLabel('Sync conflict — export local backup before restoring cloud progress')}}else await activate(profileKey,row.state,row.revision)}else{syncPending=true;syncNow()}}catch(e){syncLabel('Cloud offline — local copy')}})()}else syncLabel('Saved on this browser only')}else openProfile();
-Promise.race([startupReady,new Promise(resolve=>setTimeout(resolve,2200))]).finally(()=>{const label=document.getElementById('splashStatus');if(label)label.textContent='Entering the multiverse';finishStartupSplash()});
+profileDisplay();render();if(profileKey){closeProfile();if(CLOUD){if($('splashStatus'))$('splashStatus').textContent='Tap or click anywhere to enter';startupReady=(async()=>{try{const k=profileKey,row=await rpc('watch_load',{p_handle:k});if(k!==profileKey||deleting)return;if(row?.deleted){clearProfileLocal(k,'This account was deleted. Create a new profile to continue.');return}if(row){if(syncPending){if(cloudRevision===row.revision){syncNow()}else{cloudConflict=true;syncLabel('Sync conflict — export local backup before restoring cloud progress')}}else await activate(profileKey,row.state,row.revision)}else{syncPending=true;syncNow()}}catch(e){syncLabel('Cloud offline — local copy')}})()}else syncLabel('Saved on this browser only')}else openProfile();
+Promise.race([startupReady,new Promise(resolve=>setTimeout(resolve,2200))]).finally(()=>{const label=document.getElementById('splashStatus');if(label)label.textContent='Tap or click anywhere to enter'});
 
 </script></body></html>
