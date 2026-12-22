@@ -43,20 +43,41 @@
 @media(max-height:450px) and (orientation:landscape){.splash-title{font-size:clamp(40px,11vh,65px)}.splash-content .splash-brand{margin-bottom:7px}.splash-load{margin:16px auto 8px}}
 @media(prefers-reduced-motion:reduce){.startup-splash{transition:none}.splash-art,.splash-orbit::before,.splash-orbit::after,.splash-beam,.splash-content,.splash-title,.splash-load::after{animation:none}.splash-load::after{width:100%;opacity:.65}}
 .splash-skip{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:5;padding:10px 17px;border:1px solid #ffffff60;border-radius:5px;background:#0a0c10bd;color:white;font-weight:700;font-size:13px;cursor:pointer;backdrop-filter:blur(7px)}.splash-skip:hover{border-color:#fff;background:#25272c}.splash-skip:focus-visible{outline:2px solid white;outline-offset:3px}@media(max-width:600px){.splash-skip{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));min-height:44px}}
+
+/* Deliberate dark cold open; reveal animation begins only after the gate. */
+.startup-splash.is-dark-opening{background:radial-gradient(ellipse at 50% 65%,#090d0e 0%,#030405 48%,#000 100%);cursor:default}
+.startup-splash.is-dark-opening>*{visibility:hidden;pointer-events:none;animation-play-state:paused!important}
+.startup-splash.is-dark-opening *,.startup-splash.is-dark-opening *::before,.startup-splash.is-dark-opening *::after{animation-play-state:paused!important}
 </style></head><body>
-<div class="startup-splash" id="startupSplash" role="region" aria-label="Cinematic intro. Click or tap anywhere to enter.">
+<div class="startup-splash is-dark-opening" id="startupSplash" role="region" aria-label="Dark cinematic opening. The entrance will become available after 13 seconds.">
   <div class="splash-backdrop" aria-hidden="true"></div><div class="splash-art" aria-hidden="true"></div><div class="splash-shade" aria-hidden="true"></div><div class="splash-orbit" aria-hidden="true"></div><div class="splash-beam" aria-hidden="true"></div><div class="splash-edge" aria-hidden="true"></div>
-  <div class="splash-content"><div class="splash-brand" aria-hidden="true">MARVEL</div><div class="splash-kicker" aria-hidden="true">Road to</div><div class="splash-title" aria-hidden="true"><span>DOOMSDAY</span></div><div class="splash-load" aria-hidden="true"></div><p class="splash-message" id="splashStatus" role="status">Tap or click anywhere to enter</p></div><button id="skipIntro" class="splash-skip">Enter tracker</button>
+  <div class="splash-content"><div class="splash-brand" aria-hidden="true">MARVEL</div><div class="splash-kicker" aria-hidden="true">Road to</div><div class="splash-title" aria-hidden="true"><span>DOOMSDAY</span></div><div class="splash-load" aria-hidden="true"></div><p class="splash-message" id="splashStatus" role="status">Tap or click anywhere to enter</p></div><button id="skipIntro" class="splash-skip" disabled>Enter tracker</button>
 </div>
 <script>
-function finishStartupSplash(){
- const splash=document.getElementById('startupSplash');if(!splash||splash.classList.contains('is-exiting'))return;
- const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- splash.classList.add('is-exiting');setTimeout(()=>splash.remove(),reduce?0:480);
-}
 const startupSplash=document.getElementById('startupSplash');
+const startupEnter=document.getElementById('skipIntro');
+let introRevealed=false,introDismissed=false;
+const introInertElements=[];
+function protectIntroKeyboard(){
+ if(introDismissed)return;
+ for(const node of document.body.children){if(node!==startupSplash&&node.tagName!=='SCRIPT'&&!node.inert){node.inert=true;introInertElements.push(node)}}
+}
+document.addEventListener('DOMContentLoaded',protectIntroKeyboard,{once:true});
+function revealStartupSplash(){
+ if(introDismissed||introRevealed)return;
+ introRevealed=true;startupSplash.classList.remove('is-dark-opening');startupSplash.setAttribute('aria-label','Cinematic intro. Click or tap anywhere to enter.');
+ startupEnter.disabled=false;
+}
+function finishStartupSplash(){
+ if(!introRevealed||introDismissed)return;
+ introDismissed=true;
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ startupSplash.classList.add('is-exiting');
+ setTimeout(()=>{startupSplash.remove();for(const node of introInertElements)node.inert=false},reduce?0:480);
+}
 startupSplash.addEventListener('click',finishStartupSplash);
-document.getElementById('skipIntro').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();finishStartupSplash()}});
+startupEnter.addEventListener('keydown',e=>{if(e.key==='Escape'&&introRevealed){e.preventDefault();finishStartupSplash()}});
+setTimeout(revealStartupSplash,13000);
 </script>
 <nav class="nav"><div class="brand"><span class="marvel">MARVEL</span><span>WATCH LOG</span></div><div class="nav-right"><a href="#watchlist">My Collection</a><button class="secondary" id="profilesButton">Profile</button></div></nav>
 <header class="hero"><div class="hero-image" id="heroArt"></div><div class="hero-inner"><div class="eyebrow">The Multiverse Saga</div><h1>Road to<br><span>Doomsday</span></h1><p>Catch up with the heroes, villains and realities that lead to Avengers: Doomsday.</p><a href="#watchlist" class="primary">Continue watching ↓</a><span class="tag" id="journeyTag">Choose your journey</span></div></header>
